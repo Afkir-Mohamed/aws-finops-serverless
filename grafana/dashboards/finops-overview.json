@@ -1,0 +1,67 @@
+{
+  "dashboard": {
+    "title": "AWS FinOps Overview",
+    "tags": ["finops", "aws", "cost"],
+    "timezone": "utc",
+    "refresh": "1h",
+    "panels": [
+      {
+        "id": 1,
+        "title": "Total Spend Last 30 Days (USD)",
+        "type": "stat",
+        "gridPos": { "x": 0, "y": 0, "w": 6, "h": 4 },
+        "options": {
+          "reduceOptions": { "calcs": ["lastNotNull"] },
+          "colorMode": "background",
+          "graphMode": "none",
+          "textMode": "auto"
+        },
+        "targets": []
+      },
+      {
+        "id": 2,
+        "title": "Daily Cost Trend",
+        "type": "timeseries",
+        "gridPos": { "x": 0, "y": 4, "w": 24, "h": 8 },
+        "fieldConfig": {
+          "defaults": {
+            "unit": "currencyUSD",
+            "color": { "mode": "palette-classic" },
+            "custom": {
+              "lineWidth": 2,
+              "fillOpacity": 15,
+              "spanNulls": true
+            }
+          }
+        },
+        "targets": []
+      },
+      {
+        "id": 3,
+        "title": "Pipeline Events Processed",
+        "type": "stat",
+        "gridPos": { "x": 6, "y": 0, "w": 6, "h": 4 },
+        "options": {
+          "reduceOptions": { "calcs": ["lastNotNull"] },
+          "colorMode": "background",
+          "graphMode": "area"
+        },
+        "targets": []
+      },
+      {
+        "id": 4,
+        "title": "Budget Status",
+        "type": "text",
+        "gridPos": { "x": 12, "y": 0, "w": 12, "h": 4 },
+        "options": {
+          "mode": "markdown",
+          "content": "## Budget: $5.00 / month\n**Alert thresholds:** 80% actual · 100% forecasted\n**SNS alerts:** active\n**Cost reporter:** runs daily at 08:00 UTC"
+        }
+      }
+    ],
+    "schemaVersion": 38,
+    "version": 1
+  },
+  "overwrite": true,
+  "folderId": 0
+}
